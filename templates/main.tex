@@ -1,0 +1,172 @@
+\documentclass[12pt, a4paper]{report}
+
+% --- Packages fondamentaux ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{csquotes}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{enumitem}
+
+% --- Configuration de la mise en page ---
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=3cm,
+    right=2.5cm
+}
+\onehalfspacing
+
+% --- EMPÊCHER LES COUPURES DE PAGES NON DÉSIRÉES ---
+\widowpenalty=10000
+\clubpenalty=10000
+
+% --- Couleurs ---
+\definecolor{univRed}{RGB}{180, 20, 30}
+\definecolor{striOrange}{RGB}{235, 100, 30}
+\definecolor{darkGrey}{RGB}{60, 60, 60}
+\definecolor{codeBackground}{RGB}{245, 245, 245}
+\definecolor{codeKeyword}{RGB}{0, 102, 153}
+\definecolor{codeString}{RGB}{163, 21, 21}
+\definecolor{codeComment}{RGB}{106, 153, 85}
+
+% --- Configuration des liens ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkGrey,
+    urlcolor=striOrange,
+    citecolor=univRed,
+    pdftitle={TEMPLATE},
+    pdfauthor={Author_Name}
+}
+
+% --- Configuration listings (code Java) ---
+\lstdefinestyle{java}{
+    language=Java,
+    basicstyle=\small\ttfamily,
+    keywordstyle=\color{codeKeyword}\bfseries,
+    stringstyle=\color{codeString},
+    commentstyle=\color{codeComment}\itshape,
+    backgroundcolor=\color{codeBackground},
+    frame=single,
+    rulecolor=\color{darkGrey!30},
+    breaklines=true, columns=fullflexible,
+    showstringspaces=false,
+    tabsize=4,
+    numbers=left,
+    numberstyle=\tiny\color{darkGrey!50},
+    numbersep=8pt,
+    aboveskip=10pt,
+    belowskip=10pt,
+    literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ù}{{\`u}}1 {ô}{{\^o}}1 {î}{{\^i}}1 {ç}{{\c{c}}}1
+}
+\lstset{style=java}
+
+% --- Personnalisation des titres ---
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{univRed}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{40pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{darkGrey}}
+  {\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{darkGrey}}
+  {\thesubsection}{1em}{}
+
+% --- En-têtes et pieds de page ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{Rapport X}}
+\fancyhead[R]{\small \textit{Master STRI}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE DE GARDE
+% ==============================================================================
+\begin{titlepage}
+    \begin{center}
+        \begin{minipage}{0.45\textwidth}
+            \begin{flushleft}
+                \includegraphics[height=2.5cm]{univ toulouse.png}
+            \end{flushleft}
+        \end{minipage}
+        \hfill
+        \begin{minipage}{0.45\textwidth}
+            \begin{flushright}
+                \includegraphics[height=2.0cm]{stri.png}
+            \end{flushright}
+        \end{minipage}
+
+        \vspace*{2cm}
+
+        {\LARGE \textsc{Université de Toulouse}}\\[0.5cm]
+        {\Large Master Services de télécoms, réseaux et infrastructures}\\[0.2cm]
+        {\large Module : X}
+
+        \vspace*{2.5cm}
+
+        \rule{\linewidth}{0.5mm} \\[0.6cm]
+        {\huge \textbf{TITRE}} \\[0.4cm]
+        {\LARGE \textit{Description}} \\[0.2cm]
+        \rule{\linewidth}{0.5mm}
+
+        \vspace*{2.5cm}
+
+        \textbf{\large Auteurs :} \\[0.5cm]
+        \begin{tabular}{l}
+            \Large Prénom \textsc{NOM}
+        \end{tabular}
+
+        \vfill
+
+        {\large \today}
+
+    \end{center}
+\end{titlepage}
+
+% ==============================================================================
+% SOMMAIRE
+% ==============================================================================
+{
+  \setlength{\parskip}{0pt}
+  \baselineskip=14pt
+  \tableofcontents
+}
+\newpage
+
+% ==============================================================================
+% CHAPITRE 1 : INTRODUCTION
+% ==============================================================================
+
+\chapter{Introduction}
+
+\section{Contexte du projet}
+
+\chapter*{Conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
+
+
+\end{document}
